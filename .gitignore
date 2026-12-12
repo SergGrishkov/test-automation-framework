@@ -1,4 +1,7 @@
 node_modules/
+reports/
+logs/
+tmp/
 .env
 .env.*
 !.env.example
