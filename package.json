@@ -1,0 +1,33 @@
+{
+  "name": "test-automation-framework",
+  "version": "1.0.0",
+  "description": "Test automation framework using TypeScript, Playwright and Jest",
+  "homepage": "https://github.com/SergGrishkov/test-automation-framework#readme",
+  "bugs": {
+    "url": "https://github.com/SergGrishkov/test-automation-framework/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SergGrishkov/test-automation-framework.git"
+  },
+  "license": "ISC",
+  "author": "Serhii Hryshkov",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.5.2",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "jest": "30.5.2",
+    "prettier": "3.10.2",
+    "ts-jest": "29.4.15",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "log4js": "^6.9.1"
+  }
+}
