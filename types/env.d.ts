@@ -12,6 +12,7 @@ declare global {
             EMAIL: string;
             TOKEN: string;
             TEST_IDS_TO_RUN: string;
+            LOG_LEVEL: 'trace' | 'debug' | 'info' | 'warn' | 'error' | 'fatal';
         }
     }
 }
