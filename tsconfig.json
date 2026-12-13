@@ -8,6 +8,10 @@
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"paths": {
+			"@models/*": ["./src/types/*"],
+			"@clients/*": ["./src/clients/*"],
+			"@services/*": ["./src/services/*"],
+			"@configs/*": ["./src/configs/*"],
 			"@enums": ["./src/enums/index.ts"],
 			"@enums/*": ["./src/enums/*"],
 			"@tests/*": ["./tests/*"],
