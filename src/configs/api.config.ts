@@ -1,7 +1,6 @@
 import { Timeout } from '@enums';
-import type { CreateAxiosDefaults } from 'axios';
 
-export const ApiConfig: Record<string, CreateAxiosDefaults> = {
+export const ApiConfig = {
 	JSON_PLACEHOLDER: {
 		baseURL: 'https://jsonplaceholder.typicode.com',
 		timeout: Timeout.SHORT,
