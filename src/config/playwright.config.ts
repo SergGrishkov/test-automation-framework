@@ -4,7 +4,7 @@ const v8 = require('node:v8');
 
 console.log('HEAP SIZE', v8.getHeapStatistics().heap_size_limit / (1024 * 1024));
 
-const projectRoot = path.resolve(__dirname, '../../..');
+const projectRoot = path.resolve(__dirname, '../..');
 
 export default defineConfig({
 	testDir: path.join(projectRoot, 'tests/playwright'),

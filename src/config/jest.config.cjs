@@ -2,13 +2,13 @@ const dotenv = require('dotenv');
 const path = require('node:path');
 const v8 = require('node:v8');
 const { pathsToModuleNameMapper } = require('ts-jest');
-const { compilerOptions } = require('../../../tsconfig.json');
+const { compilerOptions } = require('../../tsconfig.json');
 
 dotenv.config();
 console.log('HEAP SIZE', v8.getHeapStatistics().heap_size_limit / (1024 * 1024));
 
 module.exports = {
-	rootDir: path.resolve(__dirname, '../../..'),
+	rootDir: path.resolve(__dirname, '../..'),
 	preset: 'ts-jest',
 	testEnvironment: 'node',
 	testMatch: [`<rootDir>/tests/jest/**/*.spec.ts`],
