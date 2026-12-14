@@ -6,4 +6,5 @@ export const DummyJsonEndpoints = {
 	USER_BY_ID: (id: number) => `/users/${id}`,
 	AUTH_LOGIN: '/auth/login',
 	AUTH_REFRESH: '/auth/refresh',
+    ADD_USER: '/users/add',
 };

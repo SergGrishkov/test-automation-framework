@@ -76,3 +76,10 @@ export interface Crypto {
 	wallet: string;
 	network: string;
 }
+
+export interface UserAddRequest {
+	firstName: string;
+	lastName: string;
+	email: string;
+	username: string;
+}
