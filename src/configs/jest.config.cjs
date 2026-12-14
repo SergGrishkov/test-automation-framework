@@ -17,10 +17,10 @@ module.exports = {
 	transform: {
 		'^.+\\.(ts)$': 'ts-jest',
 	},
-	globalSetup: '<rootDir>/setup.ts',
+	globalSetup: '<rootDir>/src/setup/global-setup.ts',
 	testTimeout: 30000,
 	maxWorkers: process.env.WORKERS ? Number(process.env.WORKERS) : 1,
-	// setupFilesAfterEnv: ['./src/helpers/comparators/customExpect.ts', 'jest-expect-message'],
+	setupFilesAfterEnv: ['<rootDir>/src/setup/jest.setup.ts'],
 	reporters: [
 		'default',
 		[

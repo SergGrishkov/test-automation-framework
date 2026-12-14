@@ -5,7 +5,7 @@ export class Logger {
 
 	constructor(category: string) {
 		this.logger = getLogger(category);
-		this.logger.level = process.env.LOG_LEVEL ?? 'info';
+		this.logger.level = process.env.LOG_LEVEL ?? 'off';
 	}
 
     public trace(message: string, ...args: any[]): void {
