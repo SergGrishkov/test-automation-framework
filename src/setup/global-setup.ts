@@ -1,9 +1,10 @@
 import 'tsconfig-paths/register';
 
-import { DuckDbClient } from '@clients/duckDb.client';
-import { User, UserResponse } from '@models/dummyjson/user/user.model';
-import { UsersService as DummyJsonUsersService } from '@services/dummyjson/users.service';
 import { Logger } from '@src/logger/Logger';
+import { DuckDbClient } from '@clients/duckDb.client';
+import { DuckDb } from '@src/db/DuckDBRepository/DuckDb';
+import { User } from '@models/dummyjson/user/user.model';
+import { UsersService as DummyJsonUsersService } from '@services/dummyjson/users.service';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -28,9 +29,9 @@ export default async function globalSetup() {
 		}
 	});
 
-	try {
-		const dmService = await DummyJsonUsersService.init();
+    const dmService = await DummyJsonUsersService.init();
 
+	try {
 		logger.info('Fetching users from Dummy JSON API...');
 		const { data, statusText, status } = await dmService.getUsers();
 		if (status !== 200) {
@@ -38,15 +39,22 @@ export default async function globalSetup() {
 			throw new Error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
 		}
 
-		const usersUpd = (data as UserResponse).users.map((u: User) => {
+		if (!('users' in data)) {
+			throw new Error('The API response does not contain users.');
+		}
+
+		const usersUpd = data.users.map((u: User) => {
 			return {
 				id: u.id,
 				firstName: u.firstName,
 				lastName: u.lastName,
+				maidenName: u.maidenName,
+				age: u.age,
+				gender: u.gender,
 				email: u.email,
+				phone: u.phone,
 				username: u.username,
 				password: u.password,
-				phone: u.phone,
 				birthDate: u.birthDate,
 				ip: u.ip,
 				university: u.university,
@@ -54,30 +62,12 @@ export default async function globalSetup() {
 		});
 
 		logger.info('Inserting users into DuckDB...');
-		await db.run(
-			`
-    CREATE OR REPLACE TABLE Users AS
-    SELECT
-      CAST(value->>'id' AS INTEGER) AS id,
-      value->>'firstName' AS firstName,
-      value->>'lastName' AS lastName,
-      value->>'email' AS email,
-      value->>'username' AS username,
-      value->>'password' AS password,
-      value->>'phone' AS phone,
-      value->>'birthDate' AS birthDate,
-      value->>'ip' AS ip,
-      value->>'university' AS university
-    FROM json_each(CAST(? AS JSON))
-  `,
-			[JSON.stringify(usersUpd)],
-		);
+		await DuckDb.initTableUsers(db, usersUpd);
 	} catch (error) {
 		logger.error(`Error inserting users into DuckDB: ${error}`);
 		throw error;
 	} finally {
-		DuckDbClient.closeConnection(db);
-		await DuckDbClient.close();
+		await DuckDbClient.close(db);
 	}
 	logger.info('Users inserted into DuckDB successfully.');
 }

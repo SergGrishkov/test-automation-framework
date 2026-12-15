@@ -19,15 +19,12 @@ export class DuckDbClient {
 		return await instance.connect();
 	}
 
-	public static closeConnection(connection: DuckDBConnection): void {
+	public static async close(connection: DuckDBConnection): Promise<void> {
 		connection.disconnectSync();
-	}
 
-	public static async close(): Promise<void> {
 		if (!this.instance) {
 			return;
 		}
-
 		const instance = await this.instance;
 		instance.closeSync();
 		this.instance = undefined;
