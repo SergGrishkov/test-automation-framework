@@ -12,7 +12,7 @@ export default defineConfig({
 	testMatch: '**/*.spec.ts',
 	timeout: 30000,
 	retries: process.env.CI ? 2 : 0,
-    globalSetup: path.join(projectRoot, 'setup.ts'),
+    globalSetup: path.join(projectRoot, 'src/setup/global-setup.ts'),
 	reporter: [
 		['list'],
 		[

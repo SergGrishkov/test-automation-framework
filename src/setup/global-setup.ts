@@ -3,7 +3,6 @@ import 'tsconfig-paths/register';
 import { Logger } from '@src/logger/Logger';
 import { DuckDbClient } from '@clients/duckDb.client';
 import { DuckDb } from '@src/db/DuckDBRepository/DuckDb';
-import { User } from '@models/dummyjson/user/user.model';
 import { UsersService as DummyJsonUsersService } from '@services/dummyjson/users.service';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,45 +28,45 @@ export default async function globalSetup() {
 		}
 	});
 
-    const dmService = await DummyJsonUsersService.init();
+	const dmService = await DummyJsonUsersService.init();
 
 	try {
-		logger.info('Fetching users from Dummy JSON API...');
-		const { data, statusText, status } = await dmService.getUsers();
-		if (status !== 200) {
-			logger.error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
-			throw new Error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
+		{
+			logger.info('Fetching users from Dummy JSON API...');
+			const { data, statusText, status } = await dmService.getUsers();
+			if (status !== 200) {
+				logger.error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
+				throw new Error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
+			}
+
+			if (!('users' in data)) {
+				throw new Error('The API response does not contain USERS.');
+			}
+
+			logger.info('Inserting users into DuckDB...');
+			await DuckDb.initTableUsers(db, data.users);
 		}
 
-		if (!('users' in data)) {
-			throw new Error('The API response does not contain users.');
+		{
+			logger.info('Fetching users posts from Dummy JSON API...');
+			const { data, statusText, status } = await dmService.getPosts();
+			if (status !== 200) {
+				logger.error(`Failed to fetch users posts. Status: ${status}, Status Text: ${statusText}`);
+				throw new Error(`Failed to fetch users posts. Status: ${status}, Status Text: ${statusText}`);
+			}
+
+			if (!('posts' in data)) {
+				throw new Error('The API response does not contain POSTS.');
+			}
+
+			logger.info('Inserting users posts into DuckDB...');
+			await DuckDb.initTablePosts(db, data.posts);
 		}
-
-		const usersUpd = data.users.map((u: User) => {
-			return {
-				id: u.id,
-				firstName: u.firstName,
-				lastName: u.lastName,
-				maidenName: u.maidenName,
-				age: u.age,
-				gender: u.gender,
-				email: u.email,
-				phone: u.phone,
-				username: u.username,
-				password: u.password,
-				birthDate: u.birthDate,
-				ip: u.ip,
-				university: u.university,
-			};
-		});
-
-		logger.info('Inserting users into DuckDB...');
-		await DuckDb.initTableUsers(db, usersUpd);
 	} catch (error) {
-		logger.error(`Error inserting users into DuckDB: ${error}`);
+		logger.error(`Error inserting data into DuckDB: ${error}`);
 		throw error;
 	} finally {
 		await DuckDbClient.close(db);
 	}
-	logger.info('Users inserted into DuckDB successfully.');
+	logger.info('Data inserted into DuckDB successfully.');
 }
