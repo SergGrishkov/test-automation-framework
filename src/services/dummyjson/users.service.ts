@@ -1,6 +1,7 @@
 import { BaseService } from '../BaseService';
 import { ApiConfig } from '@configs/api.config';
 import { ApiClient } from '@src/clients/api.client';
+import { PostResponse } from '@models/dummyjson/user/post.model';
 import { ApiError, ApiResponse } from '@models/common/api.types';
 import { DummyJsonEndpoints } from '@src/constants/dummyjson.endpoints';
 import { UserAddRequest, UserResponse } from '@models/dummyjson/user/user.model';
@@ -27,5 +28,10 @@ export class UsersService extends BaseService<ApiClient> {
 			body: JSON.stringify(user),
 		});
 		return response as ApiResponse<T>;
+	}
+
+	public async getPosts(): Promise<ApiResponse<PostResponse | ApiError>> {
+		const response = await this.client.get<PostResponse | ApiError>(DummyJsonEndpoints.POSTS);
+		return response;
 	}
 }

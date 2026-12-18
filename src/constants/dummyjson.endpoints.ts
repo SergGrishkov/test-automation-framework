@@ -7,4 +7,5 @@ export const DummyJsonEndpoints = {
 	AUTH_LOGIN: '/auth/login',
 	AUTH_REFRESH: '/auth/refresh',
     ADD_USER: '/users/add',
+	POSTS: '/posts'
 };

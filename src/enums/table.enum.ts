@@ -1,3 +1,4 @@
 export enum Table  {
-    Users = 'Users'
+    Users = 'Users',
+    Posts = 'Posts'
 }
