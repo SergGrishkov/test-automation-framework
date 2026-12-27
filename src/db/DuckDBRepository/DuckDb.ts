@@ -1,6 +1,7 @@
 import { DuckDBConnection } from '@duckdb/node-api';
 import { Table } from '@enums/table.enum';
 import { Post } from '@models/dummyjson/user/post.model';
+import { Product } from '@models/dummyjson/user/product.model';
 import { User } from '@models/dummyjson/user/user.model';
 
 export class DuckDb {
@@ -43,6 +44,33 @@ export class DuckDb {
       value->>'body' AS body,
       CAST(value->>'views' AS INTEGER) AS views,
       CAST(value->>'userId' AS INTEGER) AS userId
+    FROM json_each(CAST(? AS JSON))
+  `,
+			[JSON.stringify(data)],
+		);
+	}
+
+	public static async initTableProducts(db: DuckDBConnection, data: Product[]): Promise<void> {
+		await db.run(
+			`
+    CREATE OR REPLACE TABLE Products AS
+    SELECT
+      CAST(value->>'id' AS INTEGER) AS id,
+      value->>'title' AS title,
+      value->>'description' AS description,
+      value->>'category' AS category,
+      CAST(value->>'price' AS INTEGER) AS price,
+      CAST(value->>'discountPercentage' AS INTEGER) AS discountPercentage,
+      CAST(value->>'rating' AS INTEGER) AS rating,
+      CAST(value->>'stock' AS INTEGER) AS stock,
+      value->>'sku' AS sku,
+      CAST(value->>'weight' AS INTEGER) AS weight,
+      value->>'warrantyInformation' AS warrantyInformation,
+      value->>'shippingInformation' AS shippingInformation,
+      value->>'availabilityStatus' AS availabilityStatus,
+      value->>'returnPolicy' AS returnPolicy,
+      CAST(value->>'minimumOrderQuantity' AS INTEGER) AS minimumOrderQuantity,
+      value->>'thumbnail' AS thumbnail
     FROM json_each(CAST(? AS JSON))
   `,
 			[JSON.stringify(data)],

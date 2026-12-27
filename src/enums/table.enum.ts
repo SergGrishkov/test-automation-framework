@@ -1,4 +1,5 @@
-export enum Table  {
-    Users = 'Users',
-    Posts = 'Posts'
+export enum Table {
+	Users = 'Users',
+	Posts = 'Posts',
+	Products = 'Products',
 }

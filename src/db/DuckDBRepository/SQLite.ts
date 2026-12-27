@@ -2,6 +2,7 @@ import { Table } from '@enums/table.enum';
 import { SQLiteClient } from '@clients/SQLite.client';
 import { User } from '@models/dummyjson/user/user.model';
 import { Post } from '@models/dummyjson/user/post.model';
+import { Product } from '@models/dummyjson/user/product.model';
 
 export class SQLite {
 	private db: SQLiteClient;
@@ -93,6 +94,61 @@ export class SQLite {
 
 		for (const post of posts) {
 			this.db.run(sql, post.id, post.title, post.body, post.views, post.userId);
+		}
+	}
+
+	public createTableProducts() {
+		const sql = `
+            DROP TABLE IF EXISTS Products;
+            CREATE TABLE IF NOT EXISTS Products (
+                id INTEGER,
+                title TEXT,
+                description TEXT,
+                category TEXT,
+                price INTEGER,
+                discountPercentage INTEGER,
+                rating INTEGER,
+                stock INTEGER,
+                sku TEXT,
+                weight INTEGER,
+                warrantyInformation TEXT,
+                shippingInformation TEXT,
+                availabilityStatus TEXT,
+                returnPolicy TEXT,
+                minimumOrderQuantity INTEGER,
+                thumbnail TEXT
+            );
+        `;
+		this.db.exec(sql);
+	}
+
+	public initTableProducts(products: Product[]) {
+		const sql = `
+            INSERT INTO Products (
+                id, title, description, category, price, discountPercentage, rating, stock, sku, weight, warrantyInformation, shippingInformation, availabilityStatus, returnPolicy, minimumOrderQuantity, thumbnail)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `;
+
+		for (const product of products) {
+			this.db.run(
+				sql,
+				product.id,
+				product.title,
+				product.description,
+				product.category,
+				product.price,
+				product.discountPercentage,
+				product.rating,
+				product.stock,
+				product.sku,
+				product.weight,
+				product.warrantyInformation,
+				product.shippingInformation,
+				product.availabilityStatus,
+				product.returnPolicy,
+				product.minimumOrderQuantity,
+				product.thumbnail,
+			);
 		}
 	}
 }

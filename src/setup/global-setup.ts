@@ -5,6 +5,7 @@ import { DuckDbClient } from '@clients/duckDb.client';
 import { DuckDb } from '@src/db/DuckDBRepository/DuckDb';
 import { UsersService } from '@services/dummyjson/users.service';
 import { PostsService } from '@services/dummyjson/posts.service';
+import { ProductService } from '@services/dummyjson/products.service';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,6 +32,7 @@ export default async function globalSetup() {
 
 	const userService = await UsersService.init();
 	const postService = await PostsService.init();
+	const prodictService = await ProductService.init();
 
 	try {
 		{
@@ -63,6 +65,22 @@ export default async function globalSetup() {
 
 			logger.info('Inserting users posts into DuckDB...');
 			await DuckDb.initTablePosts(db, data.posts);
+		}
+
+		{
+			logger.info('Fetching users products from Dummy JSON API...');
+			const { data, statusText, status } = await prodictService.getProducts();
+			if (status !== 200) {
+				logger.error(`Failed to fetch users products. Status: ${status}, Status Text: ${statusText}`);
+				throw new Error(`Failed to fetch users products. Status: ${status}, Status Text: ${statusText}`);
+			}
+
+			if (!('products' in data)) {
+				throw new Error('The API response does not contain PRODUCTS.');
+			}
+
+			logger.info('Inserting users products into DuckDB...');
+			await DuckDb.initTableProducts(db, data.products);
 		}
 	} catch (error) {
 		logger.error(`Error inserting data into DuckDB: ${error}`);
