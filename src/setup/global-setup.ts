@@ -3,7 +3,8 @@ import 'tsconfig-paths/register';
 import { Logger } from '@src/logger/Logger';
 import { DuckDbClient } from '@clients/duckDb.client';
 import { DuckDb } from '@src/db/DuckDBRepository/DuckDb';
-import { UsersService as DummyJsonUsersService } from '@services/dummyjson/users.service';
+import { UsersService } from '@services/dummyjson/users.service';
+import { PostsService } from '@services/dummyjson/posts.service';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -28,12 +29,13 @@ export default async function globalSetup() {
 		}
 	});
 
-	const dmService = await DummyJsonUsersService.init();
+	const userService = await UsersService.init();
+	const postService = await PostsService.init();
 
 	try {
 		{
 			logger.info('Fetching users from Dummy JSON API...');
-			const { data, statusText, status } = await dmService.getUsers();
+			const { data, statusText, status } = await userService.getUsers();
 			if (status !== 200) {
 				logger.error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
 				throw new Error(`Failed to fetch users. Status: ${status}, Status Text: ${statusText}`);
@@ -49,7 +51,7 @@ export default async function globalSetup() {
 
 		{
 			logger.info('Fetching users posts from Dummy JSON API...');
-			const { data, statusText, status } = await dmService.getPosts();
+			const { data, statusText, status } = await postService.getPosts();
 			if (status !== 200) {
 				logger.error(`Failed to fetch users posts. Status: ${status}, Status Text: ${statusText}`);
 				throw new Error(`Failed to fetch users posts. Status: ${status}, Status Text: ${statusText}`);

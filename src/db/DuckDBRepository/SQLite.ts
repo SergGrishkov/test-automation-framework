@@ -22,7 +22,7 @@ export class SQLite {
 
 	public createTableUsers() {
 		const sql = `
-            DROP TABLE Users;
+            DROP TABLE IF EXISTS Users;
             CREATE TABLE IF NOT EXISTS Users (
                 id INTEGER,
                 firstName TEXT,
@@ -72,7 +72,7 @@ export class SQLite {
 
 	public createTablePosts() {
 		const sql = `
-            DROP TABLE Posts;
+            DROP TABLE IF EXISTS Posts;
             CREATE TABLE IF NOT EXISTS Posts (
                 id INTEGER,
                 title TEXT,

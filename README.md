@@ -19,7 +19,7 @@ The current test suites use the public [DummyJSON](https://dummyjson.com) and [J
 
 Before starting, install:
 
-- [Node.js](https://nodejs.org/) 20 or later
+- [Node.js](https://nodejs.org/) 24 or later
 - npm
 - Git
 
@@ -32,58 +32,58 @@ The tests require internet access to:
 
 1. Clone the repository and enter the project directory:
 
-   ```bash
-   git clone https://github.com/SergGrishkov/test-automation-framework.git
-   cd test-automation-framework
-   ```
+    ```bash
+    git clone https://github.com/SergGrishkov/test-automation-framework.git
+    cd test-automation-framework
+    ```
 
 2. Install the exact dependency versions from `package-lock.json`:
 
-   ```bash
-   npm ci
-   ```
+    ```bash
+    npm ci
+    ```
 
 3. Create a local environment file.
 
-   On macOS or Linux:
+    On macOS or Linux:
 
-   ```bash
-   cp .env.example .env
-   ```
+    ```bash
+    cp .env.example .env
+    ```
 
-   On Windows PowerShell:
+    On Windows PowerShell:
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+    ```powershell
+    Copy-Item .env.example .env
+    ```
 
 4. Set the desired log level in `.env`:
 
-   ```dotenv
-   LOG_LEVEL=info
-   ```
+    ```dotenv
+    LOG_LEVEL=info
+    ```
 
 5. Verify the TypeScript code:
 
-   ```bash
-   npm run typecheck
-   ```
+    ```bash
+    npm run typecheck
+    ```
 
 6. Run the Jest test suites:
 
-   ```bash
-   npm run test:jest
-   ```
+    ```bash
+    npm run test:jest
+    ```
 
 The global setup automatically creates the `logs` and `tmp` directories, downloads DummyJSON user data, and initializes `tmp/tests.duckdb` before the tests run.
 
 ## Available commands
 
-| Command | Description |
-| --- | --- |
-| `npm run typecheck` | Runs TypeScript type checking without generating build files. |
-| `npm run test:jest` | Runs all Jest tests under `tests/jest`. |
-| `npm run test:pw` | Runs all Playwright tests under `tests/playwright`. See the Playwright note below. |
+| Command             | Description                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `npm run typecheck` | Runs TypeScript type checking without generating build files.                      |
+| `npm run test:jest` | Runs all Jest tests under `tests/jest`.                                            |
+| `npm run test:pw`   | Runs all Playwright tests under `tests/playwright`. See the Playwright note below. |
 
 To run a single Jest test file, pass its path after `--`:
 
@@ -99,14 +99,14 @@ npm.cmd run test:jest
 
 ## Environment variables
 
-| Variable | Required | Default | Purpose |
-| --- | --- | --- | --- |
-| `LOG_LEVEL` | No | Logging disabled | Log4js level: `trace`, `debug`, `info`, `warn`, `error`, or `fatal`. |
-| `DUCKDB_PATH` | No | `tmp/tests.duckdb` | Overrides the local DuckDB file location. |
-| `WORKERS` | No | `1` | Sets the maximum number of Jest workers. |
-| `ENV` | No | Not set | Environment name printed during global setup. |
-| `RUN_MODE` | No | Not set | Run mode printed during global setup. |
-| `CI` | No | Not set | Enables two Playwright retries when set. |
+| Variable      | Required | Default            | Purpose                                                              |
+| ------------- | -------- | ------------------ | -------------------------------------------------------------------- |
+| `LOG_LEVEL`   | No       | Logging disabled   | Log4js level: `trace`, `debug`, `info`, `warn`, `error`, or `fatal`. |
+| `DUCKDB_PATH` | No       | `tmp/tests.duckdb` | Overrides the local DuckDB file location.                            |
+| `WORKERS`     | No       | `1`                | Sets the maximum number of Jest workers.                             |
+| `ENV`         | No       | Not set            | Environment name printed during global setup.                        |
+| `RUN_MODE`    | No       | Not set            | Run mode printed during global setup.                                |
+| `CI`          | No       | Not set            | Enables two Playwright retries when set.                             |
 
 ## Project structure
 

@@ -1,17 +1,20 @@
 import { test, expect } from '@playwright/test';
-import { SQLite } from '@src/db/DuckDBRepository/SQLite';
-import { UsersService as DummyJsonUsersService } from '@services/dummyjson/users.service';
 import { Table } from '@enums/table.enum';
+import { SQLite } from '@src/db/DuckDBRepository/SQLite';
 import { User } from '@models/dummyjson/user/user.model';
 import { Post } from '@models/dummyjson/user/post.model';
+import { UsersService } from '@services/dummyjson/users.service';
+import { PostsService } from '@services/dummyjson/posts.service';
 
 test.describe('Dummy JSON. API/DB Test Suite', () => {
-	let dmService: DummyJsonUsersService;
+	let userService: UsersService;
+	let postService: PostsService;
 	let db: SQLite;
 
 	test.beforeAll(async () => {
 		db = new SQLite();
-		dmService = await DummyJsonUsersService.init();
+		userService = await UsersService.init();
+		postService = await PostsService.init();
 	});
 
 	test.afterAll(async () => {
@@ -20,7 +23,7 @@ test.describe('Dummy JSON. API/DB Test Suite', () => {
 
 	test('Initial table', async () => {
 		await test.step('Users in SQLite DB', async () => {
-			const { data, status } = await dmService.getUsers();
+			const { data, status } = await userService.getUsers();
 			expect.soft(status, 'Check status 200').toBe(200);
 
 			db.createTableUsers();
@@ -52,7 +55,7 @@ test.describe('Dummy JSON. API/DB Test Suite', () => {
 		});
 
 		await test.step('Posts in SQLite DB', async () => {
-			const { data, status } = await dmService.getPosts();
+			const { data, status } = await postService.getPosts();
 			expect.soft(status, 'Check status 200').toBe(200);
 
 			db.createTablePosts();
