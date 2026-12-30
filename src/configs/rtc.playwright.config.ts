@@ -13,11 +13,11 @@ export default defineConfig({
 	timeout: 30000,
 	retries: process.env.CI ? 2 : 0,
 	use: {
-		headless: false,
-		// permissions: ['camera', 'microphone'],
-		// launchOptions: {
-		// 	args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
-		// },
+		headless: true,
+		permissions: ['camera', 'microphone'],
+		launchOptions: {
+		 	args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+		 },
 	},
 	reporter: [
 		['list'],
