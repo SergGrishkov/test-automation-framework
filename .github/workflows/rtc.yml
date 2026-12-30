@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          ref: feature_WebRTC
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
