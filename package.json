@@ -17,7 +17,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test:pw": "playwright test --config=src/configs/playwright.config.ts",
-    "test:jest": "jest --config=src/configs/jest.config.cjs"
+    "test:jest": "jest --config=src/configs/jest.config.cjs",
+    "test:rtc": "playwright test --config=src/configs/rtc.playwright.config.ts"
   },
   "devDependencies": {
     "@jest/globals": "30.5.2",
