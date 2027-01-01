@@ -13,6 +13,8 @@
 			"@services/*": ["./src/services/*"],
 			"@configs/*": ["./src/configs/*"],
 			"@enums": ["./src/enums/index.ts"],
+			"@fixtures/*": ["./src/fixtures/*"],
+			"@utils/*": ["./src/utils/*"],
 			"@enums/*": ["./src/enums/*"],
 			"@tests/*": ["./tests/*"],
 			"@src/*": ["./src/*"]
@@ -21,4 +23,3 @@
 	"include": ["src/**/*", "tests/**/*", "types/**/*"],
 	"exclude": ["node_modules", "dist"]
 }
-
