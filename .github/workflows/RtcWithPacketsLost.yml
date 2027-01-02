@@ -1,4 +1,4 @@
-name: Playwright Tests
+name: Playwright Tests with lost packets
 
 on:
     workflow_dispatch:
