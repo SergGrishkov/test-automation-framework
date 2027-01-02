@@ -1,42 +1,43 @@
 {
-  "name": "test-automation-framework",
-  "version": "1.0.0",
-  "description": "Test automation framework using TypeScript, Playwright and Jest",
-  "homepage": "https://github.com/SergGrishkov/test-automation-framework#readme",
-  "bugs": {
-    "url": "https://github.com/SergGrishkov/test-automation-framework/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SergGrishkov/test-automation-framework.git"
-  },
-  "license": "ISC",
-  "author": "Serhii Hryshkov",
-  "type": "commonjs",
-  "private": true,
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test:pw": "playwright test --config=src/configs/playwright.config.ts",
-    "test:jest": "jest --config=src/configs/jest.config.cjs",
-    "test:rtc": "playwright test --config=src/configs/rtc.playwright.config.ts"
-  },
-  "devDependencies": {
-    "@jest/globals": "30.5.2",
-    "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12",
-    "jest": "30.5.2",
-    "jest-html-reporters": "^4.0.0",
-    "prettier": "3.10.2",
-    "ts-jest": "29.4.15",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "6.0.3"
-  },
-  "dependencies": {
-    "@duckdb/node-api": "^2.0.1-r.1",
-    "axios": "^1.22.0",
-    "dotenv": "^18.0.10",
-    "joi": "^18.3.2",
-    "log4js": "^6.9.1",
-    "moment": "^2.31.0"
-  }
+	"name": "test-automation-framework",
+	"version": "1.0.0",
+	"description": "Test automation framework using TypeScript, Playwright and Jest",
+	"homepage": "https://github.com/SergGrishkov/test-automation-framework#readme",
+	"bugs": {
+		"url": "https://github.com/SergGrishkov/test-automation-framework/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SergGrishkov/test-automation-framework.git"
+	},
+	"license": "ISC",
+	"author": "Serhii Hryshkov",
+	"type": "commonjs",
+	"private": true,
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"test:pw": "playwright test --config=src/configs/playwright.config.ts",
+		"test:jest": "jest --config=src/configs/jest.config.cjs",
+		"test:rtc": "playwright test --config=src/configs/rtc.playwright.config.ts",
+		"test:rtclost": "playwright test --config=src/configs/rtcLost.playwright.config.ts"
+	},
+	"devDependencies": {
+		"@jest/globals": "30.5.2",
+		"@playwright/test": "^1.66.0",
+		"@types/node": "^26.6.12",
+		"jest": "30.5.2",
+		"jest-html-reporters": "^4.0.0",
+		"prettier": "3.10.2",
+		"ts-jest": "29.4.15",
+		"tsconfig-paths": "^4.2.0",
+		"typescript": "6.0.3"
+	},
+	"dependencies": {
+		"@duckdb/node-api": "^2.0.1-r.1",
+		"axios": "^1.22.0",
+		"dotenv": "^18.0.10",
+		"joi": "^18.3.2",
+		"log4js": "^6.9.1",
+		"moment": "^2.31.0"
+	}
 }

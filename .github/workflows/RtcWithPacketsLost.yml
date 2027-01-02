@@ -1,0 +1,51 @@
+name: Playwright Tests
+
+on:
+    workflow_dispatch:
+
+jobs:
+    playwright:
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Install Playwright browsers
+              run: npx playwright install --with-deps
+
+            - name: Simulate poor network
+              id: netem
+              run: |
+                  sudo tc qdisc add dev eth0 root netem \
+                    delay 150ms 30ms \
+                    loss 5% \
+                    rate 1mbit
+
+            - name: Check network configuration
+              run: sudo tc -s qdisc show dev eth0
+
+            - name: Run Playwright tests
+              run: npm run test:rtclost -- lostConnection.spec.ts
+
+            - name: Restore network
+              if: ${{ always() && steps.netem.outcome == 'success' }}
+              run: sudo tc qdisc del dev eth0 root
+
+            - name: Upload HTML report
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v5
+              with:
+                  name: playwright-report
+                  path: reports/playwright/
+                  retention-days: 14
