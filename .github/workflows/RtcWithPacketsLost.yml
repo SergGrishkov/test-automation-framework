@@ -27,20 +27,24 @@ jobs:
             - name: Simulate poor network
               id: netem
               run: |
-                  sudo tc qdisc add dev eth0 root netem \
+                  sudo tc qdisc add dev lo root netem \
                     delay 150ms 30ms \
                     loss 5% \
                     rate 1mbit
 
             - name: Check network configuration
-              run: sudo tc -s qdisc show dev eth0
+              run: sudo tc -s qdisc show dev lo
 
             - name: Run Playwright tests
               run: npm run test:rtclost -- lostConnection.spec.ts
 
+            - name: Check network statistics
+              if: ${{ always() && steps.netem.outcome == 'success' }}
+              run: sudo tc -s qdisc show dev lo
+
             - name: Restore network
               if: ${{ always() && steps.netem.outcome == 'success' }}
-              run: sudo tc qdisc del dev eth0 root
+              run: sudo tc qdisc del dev lo root
 
             - name: Upload HTML report
               if: ${{ !cancelled() }}
