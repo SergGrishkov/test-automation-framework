@@ -14,10 +14,6 @@ export default defineConfig({
 	retries: process.env.CI ? 2 : 0,
 	use: {
 		headless: true,
-		permissions: ['camera', 'microphone'],
-		launchOptions: {
-		 	args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
-		 },
 	},
 	reporter: [
 		['list'],
