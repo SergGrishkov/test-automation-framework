@@ -27,7 +27,7 @@ jobs:
               run: npx playwright install --with-deps
 
             - name: Run Playwright tests
-              run: npm run test:rtc --grep '@devices'
+              run: npm run test:rtc -- --grep '@devices'
 
             - name: Upload HTML report
               if: ${{ !cancelled() }}
