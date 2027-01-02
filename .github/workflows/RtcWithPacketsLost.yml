@@ -36,7 +36,9 @@ jobs:
               run: sudo tc -s qdisc show dev lo
 
             - name: Run Playwright tests
-              run: npm run test:rtclost -- lostConnection.spec.ts
+              env:
+                  CICD: 'true'
+              run: npm run test:rtclost -- --grep '@lost-packets'
 
             - name: Check network statistics
               if: ${{ always() && steps.netem.outcome == 'success' }}

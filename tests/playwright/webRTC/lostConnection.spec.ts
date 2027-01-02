@@ -1,8 +1,9 @@
+import { CICD } from '@enums';
 import { test, expect } from '@fixtures/webrtc.fixture';
 import { WebRTCStats } from '@models/webrtc/webrtc.models';
 import { isVideoPlaying, sleep } from '@src/helpers/utils';
 
-test.describe('WebRTC', () => {
+test.describe('WebRTC', { tag: ['@lost-packets', '@run-only-github'] }, () => {
 	test('Two users can join a video call', async ({ webrtc, webrtcPage }) => {
 		test.setTimeout(90_000);
 
@@ -82,8 +83,18 @@ test.describe('WebRTC', () => {
 					contentType: 'application/json',
 				});
 			}
-			expect(localSamples.length).toBeGreaterThan(0);
-			expect(remoteSamples.length).toBeGreaterThan(0);
+
+			expect.soft(localSamples.length).toBeGreaterThan(0);
+			expect.soft(remoteSamples.length).toBeGreaterThan(0);
+
+			if (process.env.CICD === CICD.TRUE) {
+				expect
+					.soft(
+						remoteSamples.some((sample) => sample.stats.packetsLost > 0),
+						'Packets lost is absent in remote video stats',
+					)
+					.toBe(true);
+			}
 		});
 
 		await test.step('Hang up the call and verify buttons', async () => {
