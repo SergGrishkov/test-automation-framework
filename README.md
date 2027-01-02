@@ -1,6 +1,6 @@
 # Test Automation Framework
 
-A TypeScript-based API test automation framework built with Jest and Playwright. It provides reusable API clients and service layers, Joi response-schema validation, structured logging, HTML reports, and DuckDB integration for API-to-database data checks.
+A TypeScript-based API and browser test automation framework built with Jest and Playwright. It provides reusable API clients and service layers, Joi response-schema validation, structured logging, HTML reports, DuckDB integration for API-to-database data checks, and WebRTC tests.
 
 The current test suites use the public [DummyJSON](https://dummyjson.com) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) APIs. During global setup, user data is downloaded from DummyJSON and stored in a local DuckDB database. The tests then validate API responses and compare API data with the stored database records.
 
@@ -27,6 +27,7 @@ The tests require internet access to:
 
 - `https://dummyjson.com`
 - `https://jsonplaceholder.typicode.com`
+- `https://webrtc.github.io` for the WebRTC call test
 
 ## Getting started
 
@@ -79,11 +80,13 @@ The global setup automatically creates the `logs` and `tmp` directories, downloa
 
 ## Available commands
 
-| Command             | Description                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------- |
-| `npm run typecheck` | Runs TypeScript type checking without generating build files.                      |
-| `npm run test:jest` | Runs all Jest tests under `tests/jest`.                                            |
-| `npm run test:pw`   | Runs all Playwright tests under `tests/playwright`. See the Playwright note below. |
+| Command                | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| `npm run typecheck`    | Runs TypeScript type checking without generating build files. |
+| `npm run test:jest`    | Runs all Jest tests under `tests/jest`.                       |
+| `npm run test:pw`      | Runs all Playwright tests under `tests/playwright`.           |
+| `npm run test:rtc`     | Runs the WebRTC Playwright tests.                             |
+| `npm run test:rtclost` | Runs WebRTC tests with media permissions and fake devices.    |
 
 To run a single Jest test file, pass its path after `--`:
 
@@ -97,6 +100,17 @@ If Windows PowerShell blocks `npm.ps1` because of the local execution policy, us
 npm.cmd run test:jest
 ```
 
+## WebRTC tests
+
+Install the Playwright browser before running the WebRTC tests locally:
+
+```bash
+npx playwright install
+```
+
+- `tests/playwright/webRTC/testDevices.spec.ts` checks that `getUserMedia()` provides one live camera track and one live microphone track. It uses Chromium's fake media devices, grants camera and microphone permissions, and serves a minimal page through a Playwright route, so no local web server is needed. Run it with `npm run test:rtc -- --grep '@devices'` or `npm run test:rtc testDevices.spec.ts`.
+- `tests/playwright/webRTC/lostConnection.spec.ts` opens the WebRTC peer connection sample, starts local video, establishes a call, and verifies remote video and button states. It samples outbound and inbound video statistics for 30 seconds, attaches both samples as JSON to the test report, then hangs up and checks that the peer connection closes. Run it with `npm run test:rtclost -- --grep '@lost-packets'` or `npm run test:rtclost lostConnection.spec.ts`. When `CICD=true`, it also requires the remote statistics to show packet loss; the `RtcWithPacketsLost` GitHub Actions workflow simulates that loss on the loopback network interface.
+
 ## Environment variables
 
 | Variable      | Required | Default            | Purpose                                                              |
@@ -107,6 +121,7 @@ npm.cmd run test:jest
 | `ENV`         | No       | Not set            | Environment name printed during global setup.                        |
 | `RUN_MODE`    | No       | Not set            | Run mode printed during global setup.                                |
 | `CI`          | No       | Not set            | Enables two Playwright retries when set.                             |
+| `CICD`        | No       | Not set            | Requires packet loss in the WebRTC call test when set to `true`.     |
 
 ## Project structure
 
@@ -136,20 +151,6 @@ tests/
 - Local DuckDB database: `tmp/tests.duckdb`
 
 These generated directories and files are excluded from Git.
-
-## Playwright configuration note
-
-The current Playwright configuration references a missing root-level `setup.ts` file. Before using `npm run test:pw`, update `globalSetup` in `src/configs/playwright.config.ts` to point to the existing setup file:
-
-```ts
-globalSetup: path.join(projectRoot, 'src/setup/global-setup.ts'),
-```
-
-The existing tests use Playwright's API capabilities and do not require a browser installation. If browser-based tests are added later, install the required browsers with:
-
-```bash
-npx playwright install
-```
 
 ## Troubleshooting
 
